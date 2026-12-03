@@ -6,10 +6,11 @@
 //   dist/fonts.css       self-hosted Manrope + IBM Plex Sans (Latin + Cyrillic)
 //   dist/components.css  every hx- component and its states
 //   dist/helyos.css      all of the above in one file: the one most projects load
+//   dist/kiosk.css       kx- layer for the 1080×1920 touch kiosk (load after helyos.css)
 //   dist/tokens.scss     the same values for Sass (maps + var() helpers + mixins)
 //   dist/tokens.ts       the same values for TypeScript (MUI theme, Remotion videos)
 //   dist/theme.js        no-flash theme picker for <head>, plus setTheme()
-//   dist/fonts/, dist/logo/
+//   dist/fonts/, dist/logo/, dist/placeholders/ (no-photo images, one per theme)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -87,6 +88,8 @@ write('fonts.css', [
 const comp = readFileSync(join(root, 'src/components.css'), 'utf8') + '\n' + readFileSync(join(root, 'src/interaction.css'), 'utf8');
 write('components.css', `/* ${HEADER} */\n${comp}`);
 write('helyos.css', [readFileSync(join(out, 'fonts.css'), 'utf8'), css, typeCss, comp].join('\n'));
+// Kiosk layer: loaded only by touch-screen apps, after helyos.css.
+write('kiosk.css', `/* ${HEADER} */\n${readFileSync(join(root, 'src/kiosk.css'), 'utf8')}`);
 
 // ---------- tokens.scss ----------
 const sassMap = (o) => `(\n${Object.entries(o).map(([k, v]) => `  '${k}': ${v},`).join('\n')}\n)`;
@@ -131,6 +134,7 @@ write('theme.js', `/* ${HEADER}
 // ---------- assets ----------
 cpSync(join(root, 'assets/fonts'), join(out, 'fonts'), { recursive: true });
 cpSync(join(root, 'assets/logo'), join(out, 'logo'), { recursive: true });
+cpSync(join(root, 'assets/placeholders'), join(out, 'placeholders'), { recursive: true });
 write('VERSION', `${pkg.version}\n`);
 
 console.log(`helyos-design ${pkg.version}: built ${readdirSync(out).length} entries in dist/ (${themes.length} themes, ${t.color.tokens.length} colours, ${Object.keys(typeStyles).length} type styles)`);

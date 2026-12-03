@@ -17,7 +17,8 @@ Rules for writing, layout and imagery: [`docs/guidelines.md`](docs/guidelines.md
 | `assets/logo` | `logo/` | everything |
 | – | `helyos.css` = fonts + tokens + type + components in one file | most projects load only this |
 | – | `theme.js` – picks Light/Dark/High contrast before first paint | sites that support themes |
-| `react/` – the 25 components in React + `installRipple()` | (copied with `--react`) | kiosk, React sites, Remotion videos |
+| `src/kiosk.css` – the `kx-` layer for the 1080 × 1920 touch kiosk: frame, big buttons, keypad, on-screen keyboard, tiles, sheets, motion, text size 100/125/150 % | `kiosk.css` | the kiosk (load after `helyos.css`) |
+| `react/` – the 25 website components + the kiosk set in `react/kiosk.tsx` (TopBar, BottomBar, KxButton, PageHead, Keypad, Keyboard, Tile, PersonCard, RowCard, EmptyState, Modal, Sheet, Drawer, …) + `installRipple()` | (copied with `--react`) | kiosk, React sites, Remotion videos |
 
 `tokens.json` is the same file as the *Helyos* design-system artifact in Claude
 (the visual catalogue). Edit it in either place and keep the other in step.
@@ -51,6 +52,10 @@ Then, per stack:
 2. `npm test` – rebuilds, checks WCAG contrast in all four themes, type-checks the React components.
 3. Commit, bump `version` in `package.json` for anything visible.
 4. `npm run sync -- <project>` for each project, check it there, deploy it the usual way.
+
+Kiosk components hold no copy: every word comes in through props, so translations stay in the app.
+Themes and text size are attributes on `<html>`: `data-theme="light|dark|contrast|contrast-dark"`,
+`data-scale="100|125|150"` (the kiosk zooms the whole frame).
 
 Naming: CSS variables are the token names (`--action`, `--surface-tint`); every class
 starts with `hx-`, so nothing clashes with Bootstrap or a site's own styles.
