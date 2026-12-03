@@ -1,4 +1,4 @@
-/* Helyos design system 0.2.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild. */
+/* Helyos design system 0.3.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild. */
 .hx-t-display { font-family: var(--font-display); font-size: var(--type-display-size); line-height: var(--type-display-line); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); text-wrap: balance; }
 .hx-t-h1 { font-family: var(--font-display); font-size: var(--type-h1-size); line-height: var(--type-h1-line); font-weight: var(--type-h1-weight); letter-spacing: var(--type-h1-tracking); text-wrap: balance; }
 .hx-t-h2 { font-family: var(--font-display); font-size: var(--type-h2-size); line-height: var(--type-h2-line); font-weight: var(--type-h2-weight); letter-spacing: var(--type-h2-tracking); text-wrap: balance; }

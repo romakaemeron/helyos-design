@@ -1,6 +1,6 @@
-// Helyos design system 0.2.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild.
+// Helyos design system 0.3.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild.
 
-export const version = "0.2.0";
+export const version = "0.3.0";
 export const themeIds = [
   "light",
   "dark",

@@ -15,7 +15,8 @@ Labels always come in as props. The design system has no translations.
 
 | Component | What it is |
 |---|---|
-| `Sheet` | Bottom sheet (Vaul). `title`, optional `lead`, `closeLabel`, `onClose`. Use it directly; there are no per-screen wrappers. |
+| `Sheet` | Bottom sheet (Vaul). `title`, optional `lead`, `closeLabel`, `onClose`; optional `bar` (pinned under the title, e.g. a document switcher), `footer` (node, or `(close) => node` so a "Done" button plays the slide-down), `bodyRef` (the scrolling body), `className="kx-sheet--doc"` (tall fixed-height reading sheet for long documents). Use it directly; there are no per-screen wrappers. |
+| `LinkButton` | Link-styled action inside running text (`kx-linkbtn`): stays inline and wraps with the sentence, ≥ 48 px touch target without changing line spacing. For consent lines such as "By continuing you agree to the [offer]". |
 | `EmptyState` | Icon or picture, title, text, actions. `art` takes the inner SVG of a 24 × 24 line picture (drawn at 60 px, coloured by the tone); `raised` puts it on a white card for tinted screens; `tone="error"`. |
 | `Steps` | Numbered progress strip (`kx-steps`). `steps` = labels, `current` = 1-based step, `label` = the list's accessible name. Marks the current step with `aria-current="step"`. |
 | `RadioDot` | The round radio mark at the end of a choice row. `on`, `large` (34 px for profile rows). |
@@ -47,6 +48,9 @@ Grouped as in the "Screen building blocks" section of `src/kiosk.css`.
   `kx-pharmacy-card*`, `kx-message*` (404 and crash screen).
 - **Frame (menu, accessibility, idle)** – `kx-menu__*`, `kx-swatch--<theme>`, `kx-aa` (+ `--100/--125/--150`),
   `kx-rowcard--profile`, `kx-a11y__*`, `kx-themepreview--<theme>`, `kx-scrim--solid`, `kx-ending`.
+- **Legal** – `kx-ack` (consent line under a sign-in action, no tick box), `kx-linkbtn`, `kx-legal` (long-form
+  document text: `kx-legal__h2/__h3/__h4`, `__marker`, `__center`, `__right`, `__strong`, `__source`), `kx-legal-loading`,
+  `kx-sheet--doc`, `kx-sheet__bar`, `kx-sheet__foot`, `kx-segmented--text` (wrapping labels, stacked at 125/150 %).
 - **Skeletons** – `kx-bone--slot`, `--slot-lg`, `--inline`, `kx-skel-lines`, `kx-empty--raised`, `kx-empty__icon--error`.
 
 State is set with `is-*` classes (`is-on`, `is-off`, `is-done`, `is-current`, `is-past`) or the

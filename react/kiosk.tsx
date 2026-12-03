@@ -298,9 +298,10 @@ export function ChipGroup<T extends string>({ options, value, onChange, label, t
     </div>
   );
 }
-export function Segmented<T extends string>({ options, value, onChange, label }: { options: Array<{ value: T; big: React.ReactNode; small?: React.ReactNode }>; value: T; onChange: (v: T) => void; label: string }) {
+/** `className="kx-segmented--text"` = longer labels that may wrap (stacks at 125/150 %). */
+export function Segmented<T extends string>({ options, value, onChange, label, className }: { options: Array<{ value: T; big: React.ReactNode; small?: React.ReactNode }>; value: T; onChange: (v: T) => void; label: string; className?: string }) {
   return (
-    <div className="kx-segmented" role="group" aria-label={label}>
+    <div className={cx('kx-segmented', className)} role="group" aria-label={label}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}>
           <span className="kx-segmented__big">{o.big}</span>{o.small ? <span className="kx-segmented__small">{o.small}</span> : null}
@@ -519,17 +520,25 @@ export interface SheetProps {
   /** false = no swipe / outside tap (only the buttons close it), e.g. while sending. */
   dismissible?: boolean;
   children: React.ReactNode;
+  /** Pinned between the title and the scrolling body (e.g. a document switcher). */
+  bar?: React.ReactNode;
+  /** Pinned under the scrolling body. A function gets `close`, so a "Done" button plays the slide-down too. */
+  footer?: React.ReactNode | ((close: () => void) => React.ReactNode);
+  /** The scrolling body, e.g. to scroll it back to the top. */
+  bodyRef?: React.Ref<HTMLDivElement>;
+  /** `kx-sheet--doc` = tall reading sheet for long documents (fixed height, wrapping title). */
+  className?: string;
 }
 /** Bottom sheet built on Vaul: drag the handle or the sheet down to close, with momentum;
  *  inner content scrolls and only drags the sheet once scrolled to the top. */
-export function Sheet({ title, lead, closeLabel, onClose, dismissible = true, children }: SheetProps) {
+export function Sheet({ title, lead, closeLabel, onClose, dismissible = true, children, bar, footer, bodyRef, className }: SheetProps) {
   const { close, root } = useClosingSheet(onClose);
   const container = useOverlayRoot();
   return (
     <Vaul.Root {...root} dismissible={dismissible} repositionInputs={false}>
       <Vaul.Portal container={container}>
         <Vaul.Overlay className="kx-scrim kx-vaul-scrim" />
-        <Vaul.Content className="kx-sheet" aria-describedby={undefined}>
+        <Vaul.Content className={cx('kx-sheet', className)} aria-describedby={undefined}>
           <div className="kx-sheet__handle" aria-hidden="true" />
           <div className="kx-sheet__head">
             <div className="kx-sheet__titles">
@@ -538,10 +547,21 @@ export function Sheet({ title, lead, closeLabel, onClose, dismissible = true, ch
             </div>
             <KxButton variant="secondary" size="icon" onClick={close} aria-label={closeLabel} disabled={!dismissible}><Icon name="close" size={30} strokeWidth={2} /></KxButton>
           </div>
-          <div className="kx-sheet__body">{children}</div>
+          {bar ? <div className="kx-sheet__bar">{bar}</div> : null}
+          <div ref={bodyRef} className="kx-sheet__body">{children}</div>
+          {footer ? <div className="kx-sheet__foot">{typeof footer === 'function' ? footer(close) : footer}</div> : null}
         </Vaul.Content>
       </Vaul.Portal>
     </Vaul.Root>
+  );
+}
+/** A link-styled action inside running text (e.g. a document name in a consent line). It stays
+ *  inline and wraps with the sentence; its padding makes a ≥ 48 px tall touch target without
+ *  changing the line spacing. Use it on a few words, never on a whole paragraph. */
+export function LinkButton({ onClick, children, className, ...aria }: { onClick: () => void; children: React.ReactNode; className?: string; 'aria-label'?: string; 'aria-haspopup'?: 'dialog' }) {
+  return (
+    <span role="button" tabIndex={0} className={cx('kx-linkbtn', className)} onClick={onClick} {...aria}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } }}>{children}</span>
   );
 }
 /** Side drawer from the right (menu), built on Vaul: swipe right to close. */
