@@ -5,7 +5,8 @@ helyos.com.ua, the surgery site, landings, the patient kiosk, admin screens, vid
 Change a colour, a radius or a button here, sync, and every project follows.
 
 Rules for writing, layout and imagery: [`docs/guidelines.md`](docs/guidelines.md) (read first),
-[`docs/themes.md`](docs/themes.md), [`docs/pages.md`](docs/pages.md), [`docs/content.md`](docs/content.md).
+[`docs/themes.md`](docs/themes.md), [`docs/pages.md`](docs/pages.md), [`docs/content.md`](docs/content.md),
+[`docs/kiosk.md`](docs/kiosk.md) (the `kx-` kiosk layer: components and class families).
 
 ## What is in it
 
@@ -17,8 +18,8 @@ Rules for writing, layout and imagery: [`docs/guidelines.md`](docs/guidelines.md
 | `assets/logo` | `logo/` | everything |
 | – | `helyos.css` = fonts + tokens + type + components in one file | most projects load only this |
 | – | `theme.js` – picks Light/Dark/High contrast before first paint | sites that support themes |
-| `src/kiosk.css` – the `kx-` layer for the 1080 × 1920 touch kiosk: frame, big buttons, keypad, on-screen keyboard, tiles, sheets, motion, text size 100/125/150 % | `kiosk.css` | the kiosk (load after `helyos.css`) |
-| `react/` – the 25 website components + the kiosk set in `react/kiosk.tsx` (TopBar, BottomBar, KxButton, PageHead, Keypad, Keyboard, Tile, PersonCard, RowCard, EmptyState, Modal, Sheet, Drawer, …) + `installRipple()` | (copied with `--react`) | kiosk, React sites, Remotion videos |
+| `src/kiosk.css` – the `kx-` layer for the 1080 × 1920 touch kiosk: frame, big buttons, keypad, on-screen keyboard, tiles, sheets, screen building blocks (booking, doctor, content, menu), motion, text size 100/125/150 % | `kiosk.css` | the kiosk (load after `helyos.css`) |
+| `react/` – the 25 website components + the kiosk set in `react/kiosk.tsx` (TopBar, BottomBar, KxButton, PageHead, Keypad, Keyboard, TextKeyboard, TypedValue, Steps, RadioDot, Success, Tile, PersonCard, RowCard, EmptyState, Modal, Sheet, Drawer, …) + `installRipple()` | (copied with `--react`) | kiosk, React sites, Remotion videos |
 
 `tokens.json` is the same file as the *Helyos* design-system artifact in Claude
 (the visual catalogue). Edit it in either place and keep the other in step.

@@ -1,4 +1,4 @@
-/* Helyos design system 0.1.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild. */
+/* Helyos design system 0.2.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild. */
 /* Themes: set data-theme="dark|contrast|contrast-dark" on <html> or on any block. See theme.js. */
 :root, [data-theme="light"] {
   color-scheme: light;

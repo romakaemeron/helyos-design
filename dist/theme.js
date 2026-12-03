@@ -1,4 +1,4 @@
-/* Helyos design system 0.1.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild.
+/* Helyos design system 0.2.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild.
    Inline this in <head> BEFORE the stylesheet so the page never flashes the wrong theme.
    Follows the device (dark mode, "increase contrast") unless the visitor picked one,
    which is stored under localStorage "helyos-theme". */
