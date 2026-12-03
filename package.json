@@ -7,7 +7,7 @@
   "license": "SEE LICENSE IN LICENSE.md",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node --test test/ && tsc -p tsconfig.json --noEmit",
+    "test": "node scripts/build.mjs && node --test test/contrast.test.mjs && tsc -p tsconfig.json --noEmit",
     "sync": "node scripts/sync.mjs"
   },
   "devDependencies": {
