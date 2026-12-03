@@ -412,7 +412,7 @@ export function Tile({ href, title, img, big, height, imgWidth, imgTop, span, on
     <A href={href} className={cx('kx-tile', big && 'kx-tile--big')} onClick={onClick}
       style={{ ['--kx-tile-h' as string]: `${height}px`, gridColumn: span ? `span ${span}` : undefined }}>
       {imgWidth < 100 ? <img className="kx-tile__bg" src={img} alt="" aria-hidden="true" /> : null}
-      <img className={cx('kx-tile__img', imgWidth < 100 && 'kx-tile__img--inset')} src={img} alt="" style={{ width: `${imgWidth}%`, left: `${(100 - imgWidth) / 2}%`, top: imgTop }} />
+      <img className={cx('kx-tile__img', imgWidth < 100 && 'kx-tile__img--inset')} src={img} alt="" style={{ width: `${imgWidth}%`, left: `${(100 - imgWidth) / 2}%`, top: `calc(${imgTop}px / var(--kx-zoom, 1))` }} />
       <span className="kx-tile__blur" aria-hidden="true" />
       <span className="kx-tile__fade" aria-hidden="true" />
       <span className="kx-tile__text"><span className="kx-tile__title">{title}</span><Icon name="arrow" size={34} strokeWidth={2.2} /></span>

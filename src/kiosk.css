@@ -812,8 +812,9 @@
 :is([data-scale="125"], [data-scale="150"]) .kx-modal__actions { grid-template-columns: minmax(0, 1fr); }
 :is([data-scale="125"], [data-scale="150"]) .kx-modal__actions > :last-child { order: -1; }
 :is([data-scale="125"], [data-scale="150"]) .kx-head--home { flex-wrap: wrap; gap: 24px 32px; }
-[data-scale="125"] .kx-tile { height: calc(var(--kx-tile-h, 400px) * .82); }
-[data-scale="150"] .kx-tile { height: calc(var(--kx-tile-h, 400px) * .68); }
+/* Larger text: the tile keeps its 100 % size and picture on screen (the app is zoomed, so divide by the
+   zoom; the picture's top offset is divided the same way in Tile). Only the text grows. */
+:is([data-scale="125"], [data-scale="150"]) .kx-tile { height: calc(var(--kx-tile-h, 400px) / var(--kx-zoom, 1)); }
 [data-scale="150"] .kx-tiles { gap: 16px; }
 [data-scale="150"] .kx-tile__text { padding: 0 18px 18px; gap: 10px; }
 [data-scale="150"] .kx-tile--big .kx-tile__text { padding: 0 22px 22px; }
