@@ -9,7 +9,7 @@ import { A, cx } from './core';
 
 /* ---------- Icons (24-unit, stroke = currentColor) ----------------------- */
 type IconName = 'back' | 'arrow' | 'menu' | 'home' | 'exit' | 'a11y' | 'search' | 'close' | 'error' | 'info' | 'lock'
-  | 'shield' | 'speaker' | 'backspace' | 'sort' | 'calendar' | 'clock' | 'pin' | 'mail' | 'star' | 'check' | 'empty-search' | 'offline' | 'user' | 'phone' | 'plus' | 'filter' | 'chevron';
+  | 'shield' | 'speaker' | 'backspace' | 'sort' | 'calendar' | 'clock' | 'pin' | 'mail' | 'star' | 'check' | 'empty-search' | 'offline' | 'user' | 'phone' | 'plus' | 'filter' | 'chevron' | 'globe' | 'pharmacy';
 const PATHS: Record<IconName, React.ReactNode> = {
   back: <><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></>,
   arrow: <><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></>,
@@ -39,6 +39,9 @@ const PATHS: Record<IconName, React.ReactNode> = {
   plus: <><path d="M12 5v14" /><path d="M5 12h14" /></>,
   filter: <><path d="M4 6h16" /><path d="M7 12h10" /><path d="M10 18h4" /></>,
   chevron: <path d="M9 6l6 6-6 6" />,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9" /><path d="M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" /></>,
+  // Pharmacy: the equal-armed pharmacy cross as an outline (not the protected red-cross emblem).
+  pharmacy: <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" />,
 };
 export function Icon({ name, size = 30, strokeWidth = 1.9, className, style }: { name: IconName; size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }) {
   return (
