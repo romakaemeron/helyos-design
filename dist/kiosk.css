@@ -712,17 +712,12 @@
 [data-scale="150"] .kx-kbd.kx-kbd--fluid { padding: 12px; }
 
 /* Lists and grids drop columns. */
-/* Doctor cards: 2 columns at 125 %; at 150 % one column of rows – the photo (as big on screen as
-   at 100 %) beside the name – so names stay whole and several doctors fit on the screen. */
-[data-scale="125"] .kx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-[data-scale="125"] :is(.kx-card__photo, .kx-skelcard__photo) { aspect-ratio: 4 / 3; }
-[data-scale="150"] .kx-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-[data-scale="150"] .kx-card { flex-direction: row; align-items: center; }
-[data-scale="150"] .kx-card > .kx-card__photo { width: 208px; flex: none; aspect-ratio: 1 / 1; }
-[data-scale="150"] .kx-card__body { flex: 1; min-width: 0; padding: 18px 22px; }
-[data-scale="150"] .kx-skelcard { display: flex; align-items: center; }
-[data-scale="150"] .kx-skelcard__photo { width: 208px; flex: none; }
-[data-scale="150"] .kx-skelcard > :last-child { flex: 1; }
+/* Doctor cards: 2 columns at 125 % and 150 % (owner's choice: a grid of tiles, not rows). The photo keeps
+   at least its 100 % on-screen size; long names wrap inside the tile. */
+:is([data-scale="125"], [data-scale="150"]) .kx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is([data-scale="125"], [data-scale="150"]) :is(.kx-card__photo, .kx-skelcard__photo) { aspect-ratio: 4 / 3; }
+[data-scale="150"] .kx-grid { gap: 16px; }
+[data-scale="150"] .kx-card__title { overflow-wrap: anywhere; hyphens: auto; }
 [data-scale="150"] .kx-dirgrid { grid-template-columns: minmax(0, 1fr); }
 [data-scale="150"] .kx-dirgrid__cell--wide { grid-column: auto; }
 [data-scale="150"] .kx-done__facts { grid-template-columns: minmax(0, 1fr); }
