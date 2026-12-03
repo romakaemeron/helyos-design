@@ -90,7 +90,7 @@ export function PageHead({ eyebrow, eyebrowIcon, title, lead, aside, hero, child
   return (
     <section className={cx('kx-head', 'kx-anim-head', hero && 'kx-head--hero', className)}>
       {eyebrow ? <p className="kx-eyebrow">{eyebrowIcon ? <Icon name={eyebrowIcon} size={22} strokeWidth={2} /> : null}{eyebrow}</p> : null}
-      {aside ? <div className="kx-head__row"><h1 className="kx-h1">{title}</h1><div className="kx-meta" style={{ paddingBottom: 8 }}>{aside}</div></div> : <h1 className="kx-h1">{title}</h1>}
+      {aside ? <div className="kx-head__row"><h1 className="kx-h1">{title}</h1><div className="kx-meta kx-head__aside">{aside}</div></div> : <h1 className="kx-h1">{title}</h1>}
       {lead ? <p className="kx-lead">{lead}</p> : null}
       {children}
     </section>
@@ -210,6 +210,83 @@ export function Keyboard({ layout = 'ua', onKey, onLayout, labels }: KeyboardPro
 export const applyKey = (value: string, key: string, max = 80) =>
   key === 'BS' ? value.slice(0, -1) : key === 'CLEAR' ? '' : key === 'DONE' ? value : (value + key).slice(0, max);
 
+/** One key of a FlexKeyboard. `code` is what onKey receives (default: the label); `grow` = width in letter keys. */
+export interface FlexKey { label: string; code?: string; grow?: number; alt?: boolean; aria?: string }
+/**
+ * Keyboard whose keys share the row width (flex), so it fits inside a sheet and at 150 % text size.
+ * `wide`: keys up to 84px instead of 78, 22px labels on the wide keys, labels never wrap.
+ */
+export function FlexKeyboard({ rows, label, onKey, wide }: { rows: FlexKey[][]; label: string; onKey: (code: string) => void; wide?: boolean }) {
+  return (
+    <div className={cx('kx-kbd', 'kx-kbd--fluid', wide && 'kx-kbd--wide')} role="group" aria-label={label}>
+      {rows.map((row, i) => (
+        <div key={i} className="kx-kbd__row">
+          {row.map((k) => {
+            const code = k.code ?? k.label;
+            return (
+              <button key={code + k.label} type="button" className={cx('hx-chip', k.alt && 'kx-kbd__alt')}
+                style={k.grow != null && k.grow !== 1 ? { ['--kx-grow' as string]: k.grow } : undefined}
+                aria-label={k.aria ?? k.label} onMouseDown={(e) => e.preventDefault()} onClick={() => onKey(code)}>
+                {k.label}
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+export interface TextKeyboardProps {
+  /** `text`: letters of the chosen layout + punctuation and a layout switch. `email`: digits, Latin letters, @ . _ - and ".com". */
+  kind: 'text' | 'email';
+  /** Layout to open with (`text` only). */
+  layout?: KeyboardLayout;
+  /** Called with a character, ' ', 'BS' or 'CLEAR' (apply it with applyKey). */
+  onKey: (code: string) => void;
+  labels: { keyboard: string; backspace: string; clear: string; space: string; layout: string; apostrophe: string };
+}
+/** On-screen keyboard for typing inside a sheet (review text, an e-mail address); pair it with <TypedValue>. */
+export function TextKeyboard({ kind, layout: initial = 'ua', onKey, labels }: TextKeyboardProps) {
+  const [layout, setLayout] = React.useState<KeyboardLayout>(initial);
+  const letters = (s: string): FlexKey[] => s.split('').map((c) => ({ label: c }));
+  const bs: FlexKey = { label: '⌫', code: 'BS', grow: 2, alt: true, aria: labels.backspace };
+  let rows: FlexKey[][];
+  if (kind === 'email') {
+    const [r1, r2, r3] = KEYBOARD_LAYOUTS.en;
+    rows = [
+      letters('1234567890'),
+      letters(r1),
+      letters(r2),
+      [...letters(r3), bs],
+      [{ label: labels.clear, code: 'CLEAR', grow: 2.2, alt: true }, { label: '@' }, { label: '.' }, { label: '_' }, { label: '-' }, { label: '.com', grow: 1.6, alt: true }, { label: '@gmail.com', grow: 3, alt: true }],
+    ];
+  } else {
+    const [r1, r2, r3] = KEYBOARD_LAYOUTS[layout];
+    rows = [
+      letters(r1),
+      letters(r2),
+      [...letters(r3), bs],
+      [
+        { label: KEYBOARD_NAMES[nextKeyboardLayout(layout)], code: 'LAYOUT', grow: 1.4, alt: true, aria: labels.layout },
+        { label: ',' },
+        { label: labels.space, code: ' ', grow: 5, alt: true },
+        { label: '.' }, { label: '!' }, { label: '?' },
+        layout === 'ua' ? { label: '’', aria: labels.apostrophe } : { label: KEYBOARD_EXTRA[layout] },
+      ],
+    ];
+  }
+  return <FlexKeyboard rows={rows} label={labels.keyboard} onKey={(code) => (code === 'LAYOUT' ? setLayout(nextKeyboardLayout) : onKey(code))} />;
+}
+/** Typed text with a caret: the kiosk keyboard types it, so it is an <output>, not an input. */
+export function TypedValue({ id, value, placeholder, invalid, big, tall }: { id: string; value: string; placeholder?: string; invalid?: boolean; big?: boolean; tall?: boolean }) {
+  return (
+    <output id={id} aria-live="polite" className={cx('kx-input', 'kx-typed', big && 'kx-typed--big', tall && 'kx-typed--tall')} data-invalid={invalid || undefined}>
+      {value ? value : placeholder ? <span className="kx-typed__placeholder">{placeholder}</span> : null}
+      <span aria-hidden="true" className="kx-typed__caret" />
+    </output>
+  );
+}
+
 /* ---------- Chips, segmented, switch, tabs ------------------------------ */
 export interface ChipOption<T extends string> { value: T; label: React.ReactNode; ariaLabel?: string }
 export function ChipGroup<T extends string>({ options, value, onChange, label, tall, className }: { options: ChipOption<T>[]; value: T; onChange: (v: T) => void; label: string; tall?: boolean; className?: string }) {
@@ -234,8 +311,7 @@ export function Segmented<T extends string>({ options, value, onChange, label }:
 }
 export function SwitchRow({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode }) {
   return (
-    <button type="button" role="switch" aria-checked={checked} className="hx-chip" onClick={() => onChange(!checked)}
-      style={{ height: 104, borderRadius: 6, padding: '0 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, fontSize: 21, fontWeight: 600, textAlign: 'left' }}>
+    <button type="button" role="switch" aria-checked={checked} className="hx-chip kx-switchrow" onClick={() => onChange(!checked)}>
       <span>{children}</span><span className="kx-switch" aria-hidden="true"><span /></span>
     </button>
   );
@@ -314,10 +390,24 @@ export function Tile({ href, title, img, big, height, imgWidth, imgTop, span, on
 }
 
 /* ---------- Empty / loading --------------------------------------------- */
-export function EmptyState({ icon = 'empty-search', tone, title, text, actions }: { icon?: IconName; tone?: 'error'; title: React.ReactNode; text?: React.ReactNode; actions?: React.ReactNode }) {
+export interface EmptyStateProps {
+  icon?: IconName;
+  /** A picture that is not in the icon set: the inside of a 24-unit stroked SVG (paths, circles). Wins over `icon`. */
+  art?: React.ReactNode;
+  tone?: 'error';
+  /** 96px from the top instead of 120, text up to 680px wide (inside a list area: promotions, reviews, promo booking). */
+  raised?: boolean;
+  title: React.ReactNode;
+  text?: React.ReactNode;
+  actions?: React.ReactNode;
+}
+export function EmptyState({ icon = 'empty-search', art, tone, raised, title, text, actions }: EmptyStateProps) {
   return (
-    <div className={cx('kx-empty', 'kx-swap', tone === 'error' && 'kx-empty--error')} role={tone === 'error' ? 'alert' : 'status'}>
-      <div className="kx-empty__icon"><Icon name={icon} size={60} strokeWidth={1.6} /></div>
+    <div className={cx('kx-empty', raised && 'kx-empty--raised', 'kx-swap', tone === 'error' && 'kx-empty--error')} role={tone === 'error' ? 'alert' : 'status'}>
+      <div className="kx-empty__icon">
+        {art ? <svg aria-hidden="true" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">{art}</svg>
+          : <Icon name={icon} size={60} strokeWidth={1.6} />}
+      </div>
       <h2 className="kx-empty__title">{title}</h2>
       {text ? <p className="kx-empty__text">{text}</p> : null}
       {actions ? <div className="kx-empty__actions">{actions}</div> : null}
@@ -489,4 +579,30 @@ export function CountdownRing({ seconds, total }: { seconds: number; total: numb
 }
 export function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
   return <h3 id={id} className="kx-section-title">{children}</h3>;
+}
+
+/* ---------- Booking / forms ---------------------------------------------- */
+/** Progress strip of a multi-step flow ("1 · Doctor  2 · Time  3 · Confirm"): steps up to `current` are filled. */
+export function Steps({ steps, current, label }: { steps: React.ReactNode[]; current: number; label: string }) {
+  return (
+    <ol className="kx-steps" aria-label={label}>
+      {steps.map((step, i) => {
+        const n = i + 1;
+        return (
+          <li key={i} className={cx('kx-steps__item', n <= current && 'is-done', n === current && 'is-current')} aria-current={n === current ? 'step' : undefined}>
+            <div className="kx-steps__bar" />
+            <span className="kx-steps__label">{n} · {step}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+/** Radio mark for list rows with role="radio" (branch list, patient profiles). `large` = 34px. */
+export const RadioDot = ({ on, large }: { on: boolean; large?: boolean }) => (
+  <span aria-hidden="true" className={cx('kx-radiodot', large && 'kx-radiodot--lg', on && 'is-on')} />
+);
+/** "Done" strip in the wash colour (review added, e-mail sent). */
+export function Success({ children }: { children: React.ReactNode }) {
+  return <div className="kx-success kx-swap" role="status"><Icon name="check" size={28} strokeWidth={2} />{children}</div>;
 }
