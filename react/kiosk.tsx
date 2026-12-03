@@ -382,6 +382,10 @@ function useClosingSheet(onClose: () => void) {
   const [open, setOpen] = React.useState(true);
   const done = React.useRef(false);
   const finish = React.useCallback(() => { if (!done.current) { done.current = true; onClose(); } }, [onClose]);
+  // The button that opened the sheet keeps focus while Vaul hides the rest of the page
+  // from assistive tech (aria-hidden) – browsers warn and screen readers lose their place.
+  // Let go of it first; Vaul then moves focus into the sheet.
+  React.useLayoutEffect(() => { (document.activeElement as HTMLElement | null)?.blur?.(); }, []);
   React.useEffect(() => {
     if (open) return;
     const t = window.setTimeout(finish, 700); // safety net if no animation end arrives (reduced motion)
