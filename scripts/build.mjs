@@ -97,7 +97,10 @@ scss += `$hx-font-display: ${fonts.display};\n$hx-font-sans: ${fonts.sans};\n$hx
 scss += `$hx-type: (\n${Object.entries(typeStyles).map(([n, s]) => `  '${n}': (family: ${s.family}, size: ${s.fontSize}, line: ${s.lineHeight}, weight: ${s.fontWeight}, tracking: ${s.letterSpacing}),`).join('\n')}\n);\n\n`;
 scss += `@function hx-color($name) { @return var(--#{$name}); }\n@function hx-space($name) { @return var(--space-#{$name}); }\n@function hx-radius($name) { @return var(--radius-#{$name}); }\n\n`;
 scss += `@mixin hx-down($bp) { @media (max-width: calc(#{map.get($hx-breakpoints, $bp)} - 0.02px)) { @content; } }\n@mixin hx-up($bp) { @media (min-width: map.get($hx-breakpoints, $bp)) { @content; } }\n`;
-scss += `@mixin hx-type($name) {\n  $s: map.get($hx-type, $name);\n  font-family: if(map.get($s, family) == display, var(--font-display), var(--font-sans));\n  font-size: var(--type-#{$name}-size); line-height: var(--type-#{$name}-line);\n  font-weight: var(--type-#{$name}-weight); letter-spacing: var(--type-#{$name}-tracking);\n}\n`;
+scss += `@mixin hx-type($name) {\n  $s: map.get($hx-type, $name);\n  @if map.get($s, family) == display { font-family: var(--font-display); } @else { font-family: var(--font-sans); }\n  font-size: var(--type-#{$name}-size); line-height: var(--type-#{$name}-line);\n  font-weight: var(--type-#{$name}-weight); letter-spacing: var(--type-#{$name}-tracking);\n}\n`;
+// Sass projects that compile their own CSS emit the variables with `@include hx-css-variables;`
+// at the root of their entry file (same output as tokens.css, generated from the same source).
+scss += `\n@mixin hx-css-variables {\n${css.split('\n').filter((l) => !l.startsWith('/*')).join('\n')}}\n`;
 write('tokens.scss', scss);
 
 // ---------- tokens.ts ----------
