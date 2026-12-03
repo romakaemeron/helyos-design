@@ -1,6 +1,6 @@
 {
   "name": "@helyos/design",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Helyos Medical Center design system: tokens, component CSS, fonts, logo and React components shared by every Helyos project.",
   "private": true,
   "type": "module",

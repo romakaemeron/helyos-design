@@ -9,7 +9,8 @@ import { A, cx } from './core';
 
 /* ---------- Icons (24-unit, stroke = currentColor) ----------------------- */
 type IconName = 'back' | 'arrow' | 'menu' | 'home' | 'exit' | 'a11y' | 'search' | 'close' | 'error' | 'info' | 'lock'
-  | 'shield' | 'speaker' | 'backspace' | 'sort' | 'calendar' | 'clock' | 'pin' | 'mail' | 'star' | 'check' | 'empty-search' | 'offline' | 'user' | 'phone' | 'plus' | 'filter' | 'chevron' | 'globe' | 'pharmacy';
+  | 'shield' | 'speaker' | 'backspace' | 'sort' | 'calendar' | 'clock' | 'pin' | 'mail' | 'star' | 'check' | 'empty-search' | 'offline' | 'user' | 'phone' | 'plus' | 'filter' | 'chevron' | 'globe' | 'pharmacy'
+  | 'bag' | 'minus' | 'trash';
 const PATHS: Record<IconName, React.ReactNode> = {
   back: <><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></>,
   arrow: <><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></>,
@@ -42,6 +43,10 @@ const PATHS: Record<IconName, React.ReactNode> = {
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9" /><path d="M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" /></>,
   // Pharmacy: the equal-armed pharmacy cross as an outline (not the protected red-cross emblem).
   pharmacy: <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" />,
+  // Reservation basket: a carrier bag (not a shopping cart – the kiosk only reserves, payment is at the counter).
+  bag: <><path d="M5 8h14l-1 12.5H6z" /><path d="M9 10V6.5a3 3 0 0 1 6 0V10" /></>,
+  minus: <path d="M5 12h14" />,
+  trash: <><path d="M4 7h16" /><path d="M10 7V4.5h4V7" /><path d="M6.5 7l1 13h9l1-13" /><path d="M10 11v5.5" /><path d="M14 11v5.5" /></>,
 };
 export function Icon({ name, size = 30, strokeWidth = 1.9, className, style }: { name: IconName; size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }) {
   return (
@@ -66,6 +71,8 @@ export interface KxButtonProps {
   style?: React.CSSProperties;
   'aria-label'?: string;
   'aria-pressed'?: boolean;
+  /** The button opens a sheet or dialog. */
+  'aria-haspopup'?: 'dialog';
   children?: React.ReactNode;
 }
 /** The one kiosk button. `busy` shows a spinner and blocks presses; `disabled` greys it out. */
@@ -324,6 +331,25 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
   return (
     <div className="kx-tabs" role="tablist" aria-label={label}>
       {tabs.map((t) => <button key={t.value} type="button" role="tab" aria-selected={value === t.value} onClick={() => onChange(t.value)}>{t.label}</button>)}
+    </div>
+  );
+}
+
+/** Quantity stepper: − value +. The value is clamped to [min, max]; a button at its limit is disabled.
+ *  Square ends (radius-sm), never a pill. `compact` = 64 px buttons for list rows (basket lines). */
+export function Stepper({ value, min = 1, max = 10, onChange, label, decLabel, incLabel, compact, className }: {
+  value: number; min?: number; max?: number; onChange: (v: number) => void; label: string; decLabel: string; incLabel: string; compact?: boolean; className?: string;
+}) {
+  const set = (v: number) => onChange(Math.min(max, Math.max(min, v)));
+  return (
+    <div className={cx('kx-stepper', compact && 'kx-stepper--compact', className)} role="group" aria-label={label}>
+      <button type="button" className="kx-stepper__btn" onClick={() => set(value - 1)} disabled={value <= min} aria-label={decLabel}>
+        <Icon name="minus" size={30} strokeWidth={2.2} />
+      </button>
+      <output className="kx-stepper__value" aria-live="polite">{value}</output>
+      <button type="button" className="kx-stepper__btn" onClick={() => set(value + 1)} disabled={value >= max} aria-label={incLabel}>
+        <Icon name="plus" size={30} strokeWidth={2.2} />
+      </button>
     </div>
   );
 }

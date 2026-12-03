@@ -20,6 +20,7 @@ Labels always come in as props. The design system has no translations.
 | `EmptyState` | Icon or picture, title, text, actions. `art` takes the inner SVG of a 24 × 24 line picture (drawn at 60 px, coloured by the tone); `raised` puts it on a white card for tinted screens; `tone="error"`. |
 | `Steps` | Numbered progress strip (`kx-steps`). `steps` = labels, `current` = 1-based step, `label` = the list's accessible name. Marks the current step with `aria-current="step"`. |
 | `RadioDot` | The round radio mark at the end of a choice row. `on`, `large` (34 px for profile rows). |
+| `Stepper` | Quantity stepper − value + (`kx-stepper`): `value`, `min`, `max` (clamped; the button at a limit is disabled), `onChange`, `label` (group name), `decLabel` / `incLabel`; `compact` = 64 px buttons for list rows. Square ends, never a pill. |
 | `Success` | "Done" strip with a tick on the accent wash, `role="status"`. |
 | `TypedValue` | Read-only field that shows what the on-screen keyboard typed, with a caret and a placeholder. `big` (e-mail), `tall` (multi-line comment), `invalid`. |
 | `TextKeyboard` | Full keyboard for free text or an e-mail address. `kind="text" \| "email"`, start `layout` (`ua` / `ru` / `en`; the layout key switches), `labels` for the key names. Calls `onKey` with the text to add, `BS` or `CLEAR`; use `applyKey()` to apply it. |
@@ -37,7 +38,8 @@ Grouped as in the "Screen building blocks" section of `src/kiosk.css`.
 - **Buttons and action rows** – `kx-btn--tall` (104 px / 30 px text), `--mid` (80 / 24), `--snug`, `--roomy`, `--wide`,
   `--dim` (looks disabled, still pressable); `kx-actions` (1 : 1.6, `--even`), `kx-actions-row`,
   `kx-actionbar` (sticky bottom bar, `--row`, `--pair`).
-- **Forms** – `kx-field--tight`, `kx-field__error`, `kx-email-input`, `kx-typed*`, `kx-kbd--fluid`, `kx-kbd--wide`,
+- **Chips** – `kx-chips--square` (radius-sm chips for filter rows, e.g. catalogue categories).
+- **Forms** – `kx-stepper` (+ `--compact`, `__btn`, `__value`), `kx-field--tight`, `kx-field__error`, `kx-email-input`, `kx-typed*`, `kx-kbd--fluid`, `kx-kbd--wide`,
   `kx-radiolist`, `kx-radiorow`, `kx-radiodot`, `kx-switchrow`, `kx-success`, `kx-note`, `kx-notice--inline`, `kx-spin-row`.
 - **Booking** – `kx-steps*`, `kx-steps-band`, `kx-chosen*`, `kx-select*`, `kx-dates`, `kx-datechip*`, `kx-slotday*`,
   `kx-timegrid` (+ `--3`, `--4`), `kx-timechip*`, `kx-slotchip*`, `kx-cal__*`, `kx-confirm*`, `kx-summary__*`, `kx-done__*`.

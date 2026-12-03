@@ -1,4 +1,4 @@
-/* Helyos design system 0.3.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild. */
+/* Helyos design system 0.4.0 – GENERATED from tokens/tokens.json by scripts/build.mjs. Do not edit; change the source and rebuild. */
 /* ==========================================================================
    Helyos kiosk layer (kx-). A 1080 × 1920 portrait touch screen, read at arm's
    length: everything is bigger than the website (touch targets ≥ 72px, body
@@ -147,6 +147,8 @@
 .kx-chips { display: flex; gap: 12px; flex-wrap: wrap; }
 .kx-chips .hx-chip, .kx-chip { height: 72px; padding: 0 28px; border-radius: var(--radius-md); font-size: 22px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .kx-chip--tall { height: 88px; }
+/* Square-cornered chips (radius-sm) for filter rows next to cards, e.g. catalogue categories. Never pill-shaped. */
+.kx-chips--square .hx-chip { border-radius: var(--radius-sm); }
 .kx-segmented { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--k-border-strong); border-radius: var(--radius-md); overflow: hidden; }
 .kx-segmented > button { height: 112px; border: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--k-bg); color: var(--k-ink); cursor: pointer; font: inherit; }
 .kx-segmented > button + button { border-left: 1px solid var(--k-border-strong); }
@@ -163,6 +165,16 @@
 .kx-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--k-border); }
 .kx-tabs > [role="tab"] { height: 88px; padding: 0 32px; border: 0; border-bottom: 4px solid transparent; background: none; font: inherit; font-size: 24px; font-weight: 600; color: var(--k-muted); cursor: pointer; }
 .kx-tabs > [role="tab"][aria-selected="true"] { color: var(--k-accent); border-bottom-color: var(--k-accent); }
+
+/* ---------- Stepper (quantity) ------------------------------------------ */
+.kx-stepper { flex: none; display: inline-flex; align-items: stretch; border: 1px solid var(--k-border-strong); border-radius: var(--radius-sm); overflow: hidden; background: var(--k-bg); }
+.kx-stepper__btn { width: 80px; height: 80px; margin: 0; padding: 0; border: 0; background: var(--k-bg); color: var(--k-action); display: flex; align-items: center; justify-content: center; cursor: pointer; font: inherit; }
+.kx-stepper__btn:disabled { color: var(--k-border-strong); cursor: default; }
+.kx-stepper__btn:active:not(:disabled) { background: var(--k-wash); }
+.kx-stepper__value { min-width: 76px; padding: 0 8px; display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--k-border-strong); border-right: 1px solid var(--k-border-strong);
+  font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--k-ink); font-variant-numeric: tabular-nums; }
+.kx-stepper--compact .kx-stepper__btn { width: 64px; height: 64px; }
+.kx-stepper--compact .kx-stepper__value { min-width: 60px; font-size: 25px; }
 
 /* ---------- Cards, avatars, lists --------------------------------------- */
 .kx-grid { display: grid; grid-template-columns: repeat(var(--kx-cols, 3), minmax(0, 1fr)); gap: 20px; }
