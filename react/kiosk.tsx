@@ -345,7 +345,8 @@ export interface DoctorPhotoProps {
 export function DoctorPhoto({ src, name, size = 160, radius, className }: DoctorPhotoProps) {
   const [broken, setBroken] = React.useState(false);
   React.useEffect(() => setBroken(false), [src]);
-  const style: React.CSSProperties = { ...(size === 'fill' ? { width: '100%' } : { width: size, height: size }), ...(radius != null ? { ['--kx-photo-radius' as string]: `${radius}px` } : null) };
+  // A fixed size goes through --kx-photo-size, so the larger text sizes can scale photos down a little (kiosk.css).
+  const style: React.CSSProperties = { ...(size === 'fill' ? { width: '100%' } : { ['--kx-photo-size' as string]: `${size}px` }), ...(radius != null ? { ['--kx-photo-radius' as string]: `${radius}px` } : null) };
   const none = !src || broken;
   return (
     <span className={cx('kx-photo', none && 'kx-photo--none', className)} style={style} role={none ? 'img' : undefined} aria-label={none ? name : undefined}>
@@ -420,7 +421,7 @@ export function CardSkeletons({ count = 9, label, cols = 3 }: { count?: number; 
     <div className="kx-grid kx-stagger kx-swap" aria-busy="true" aria-label={label} style={{ ['--kx-cols' as string]: cols }}>
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="kx-skelcard kx-skeleton">
-          <div className="kx-bone" style={{ aspectRatio: '1 / 1', borderRadius: 0 }} />
+          <div className="kx-bone kx-skelcard__photo" />
           <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div className="kx-bone" style={{ height: 22, width: '85%' }} />
             <div className="kx-bone" style={{ height: 22, width: '60%' }} />
