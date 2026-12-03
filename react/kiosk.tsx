@@ -345,11 +345,11 @@ export interface DoctorPhotoProps {
 export function DoctorPhoto({ src, name, size = 160, radius, className }: DoctorPhotoProps) {
   const [broken, setBroken] = React.useState(false);
   React.useEffect(() => setBroken(false), [src]);
-  // A fixed size goes through --kx-photo-size, so the larger text sizes can scale photos down a little (kiosk.css).
-  const style: React.CSSProperties = { ...(size === 'fill' ? { width: '100%' } : { ['--kx-photo-size' as string]: `${size}px` }), ...(radius != null ? { ['--kx-photo-radius' as string]: `${radius}px` } : null) };
+  // A fixed size goes through --kx-photo-size and "fill" through a class, so kiosk.css can lay photos out per text size.
+  const style: React.CSSProperties = { ...(size === 'fill' ? null : { ['--kx-photo-size' as string]: `${size}px` }), ...(radius != null ? { ['--kx-photo-radius' as string]: `${radius}px` } : null) };
   const none = !src || broken;
   return (
-    <span className={cx('kx-photo', none && 'kx-photo--none', className)} style={style} role={none ? 'img' : undefined} aria-label={none ? name : undefined}>
+    <span className={cx('kx-photo', size === 'fill' && 'kx-photo--fill', none && 'kx-photo--none', className)} style={style} role={none ? 'img' : undefined} aria-label={none ? name : undefined}>
       {none ? null : <img src={src!} alt={name} loading="lazy" onError={() => setBroken(true)} />}
     </span>
   );
